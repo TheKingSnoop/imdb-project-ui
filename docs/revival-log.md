@@ -22,8 +22,8 @@ SeenIt is a personal learning project, so we choose the simple option unless the
 | 0 | Choose a baseline and how we'll work | Done |
 | 1 | Get both apps running locally | Done |
 | 2 | Tidy up dead code, dependencies and docs | Done (with phase 1) |
-| 3 | Security fixes | Next |
-| 4 | Deploy to Render | To do |
+| 3 | Security fixes | Done |
+| 4 | Deploy to Render | Next |
 | 5 | Optional extras | Later |
 
 ### Phase 0: Baseline
@@ -79,15 +79,32 @@ SeenIt is a personal learning project, so we choose the simple option unless the
 - There are 8 `react-hooks/exhaustive-deps` lint warnings in `useEffect` calls. They're harmless locally, but a build run with `CI=true` treats warnings as errors. We'll deal with them before deploying.
 - Create React App is deprecated. Moving to Vite is an option for phase 5.
 
-### Phase 3: Security fixes (next)
+### Phase 3: Security fixes
 
-Problems found during phase 1:
-- **The signup response includes the user's password hash.**
-- **Some routes change data without checking the login token:**
-  - `PUT /user/:id` and `DELETE /user/:id`
-  - `PATCH /auth/update-profile/:id`
-  - `PATCH /review/updateMyReview/:review_Id`
-- **Some routes trust a `user_Id` sent by the browser** instead of taking it from the token. As a result, a logged-in user can act on someone else's data.
+**Branch:** `fix/auth-security` in both repos. Both PRs have to be merged together, because the API now requires tokens that the old UI didn't send.
+
+**What we fixed**
+
+| Problem | Fix |
+|---|---|
+| **Any visitor could crash the API.** In Express 4, an error inside an `async` route (for example a malformed id like `/watchlist/getWatchList/not-an-id`) went unhandled, and Node stops the process when that happens. | We upgraded to Express 5, which passes those errors to an error handler. A bad id now returns `400`, any other error returns `500`, and the server stays up. |
+| Signup returned the new user, including their password hash. | Signup now returns only `success`, `userId` and `username`. The profile-update response also leaves out the password. |
+| Login said "user not found" or "incorrect credentials", which revealed whether an email was registered. | Both cases now say "Incorrect email or password". |
+| `PATCH /auth/update-profile/:id` and `PATCH /review/updateMyReview/:id` had no login check. | Both need a token now, and only work on the user's own profile or review. The UI sends the token for both. |
+| `PUT /user/:id` and `DELETE /user/:id` let anyone edit or delete any account. | We removed them, since the UI never used them. If we want an "edit account" or "delete account" feature later, we'll build it with auth from the start. |
+| `addMovie` (seen movies and watchlist) trusted a `user_Id` in the request body, so a user could add items to someone else's list. | The user id now always comes from the login token. |
+| The movie and watchlist deletes only needed *a* token, so any logged-in user could delete anyone's items by id. | They only delete items owned by the logged-in user. The movie delete removes the reviews linked to the movie, instead of trusting the review id in the URL. |
+| The title filter used raw user input as a regex, so a crafted search could make the database very slow (ReDoS). | Special characters are escaped, so the input is matched as plain text. |
+
+**What we left on purpose**
+- Reading other users' movies, watchlists and the user list stays public (some of it behind a login). That's how the Users pages work.
+- The login token is stored in a cookie that JavaScript can read, and lasts 2 hours. An `httpOnly` cookie would be safer, but it's a bigger change to how login works across both apps. It's a candidate for Phase 5.
+- There's no rate limiting on login. That's fine at our scale, and could be added later.
+
+**How we checked it**
+- A script created two users and checked that user A could not add, edit or delete user B's data, and that requests without a token are rejected.
+- It also checked that a malformed id doesn't crash the API, that regex characters in the filter are treated as plain text, and that the removed routes return 404.
+- All 21 checks passed. The test users and their data were then deleted.
 
 ### Phase 4: Deploy (to do)
 

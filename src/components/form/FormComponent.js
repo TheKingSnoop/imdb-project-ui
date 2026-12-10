@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import RatingComponent from '../rating/RatingComponent'
 import IsFavouriteButton from '../toggleButton/IsFavouriteButton'
 import DatePickerComponent from '../datePickerComponent/DatePickerComponent';
+import Cookies from 'universal-cookie'
 
 const FormComponent = ({ API_URL, setOpen, movies, index, isDarkMode }) => {
   const [userInput, setUserInput] = useState({
@@ -37,6 +38,7 @@ const FormComponent = ({ API_URL, setOpen, movies, index, isDarkMode }) => {
           dateWatched: userInput.dateWatched
         }),
         headers: {
+          "Authorization": "Bearer " + new Cookies().get('jwt')?.token,
           "Content-Type": "application/json"
         }
       })
