@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Formik, Field, Form, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 
-const SignUp = ({API_HOST, isDarkMode}) => {
+const SignUp = ({API_URL, isDarkMode}) => {
   const initialValues = {
     name: '',
     surname: '',
@@ -30,7 +30,7 @@ const SignUp = ({API_HOST, isDarkMode}) => {
     let data = null
    
       const signUp = async () => {
-        const response = await fetch(`http://${API_HOST}/auth/signup`, {
+        const response = await fetch(`${API_URL}/auth/signup`, {
           method: "POST",
           body: JSON.stringify({
             email: values.email,
