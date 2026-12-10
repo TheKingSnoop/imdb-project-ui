@@ -4,6 +4,8 @@ A record of how we brought SeenIt back to life in December 2026: what we did in 
 
 SeenIt is a personal learning project, so we choose the simple option unless there's a reason not to.
 
+**Live:** https://seenit-7z4o.onrender.com (API: https://seenit-api-12ma.onrender.com)
+
 ## The project at a glance
 
 | Part | Repo | Stack |
@@ -13,7 +15,10 @@ SeenIt is a personal learning project, so we choose the simple option unless the
 | Database | MongoDB Atlas | Database `seen_it_db` |
 | Movie data | [TMDB](https://www.themoviedb.org/) | v3 API key, called only from the API |
 
-**Workflow:** `develop` is the source of truth in both repos. Work happens on a branch, goes through a PR into `develop`, and a sibling reviews it.
+**Workflow:**
+- `develop` is the source of truth in both repos. Work happens on a branch, goes through a PR into `develop`, and a sibling reviews it. Squash and merge is fine for these PRs.
+- **Releasing** is a PR from `develop` into `main`, merged with a **merge commit** (not squash). Render deploys `main` automatically.
+- A merge commit keeps `develop`'s history inside `main`, so the next release PR shows only new changes. Squashing would make `main` and `develop` drift apart.
 
 ## Phases
 
@@ -23,7 +28,7 @@ SeenIt is a personal learning project, so we choose the simple option unless the
 | 1 | Get both apps running locally | Done |
 | 2 | Tidy up dead code, dependencies and docs | Done (with phase 1) |
 | 3 | Security fixes | Done |
-| 4 | Deploy to Render | In progress |
+| 4 | Deploy to Render | Done |
 | 5 | Optional extras | Later |
 
 ### Phase 0: Baseline
@@ -108,7 +113,16 @@ SeenIt is a personal learning project, so we choose the simple option unless the
 
 ### Phase 4: Deploy to Render
 
-**Branch:** `chore/render-deploy` in both repos.
+**Branch:** `chore/render-deploy` in both repos. Released to `main` and live since 10 December 2026.
+
+**Live services**
+
+| Piece | URL |
+|---|---|
+| UI | https://seenit-7z4o.onrender.com |
+| API | https://seenit-api-12ma.onrender.com (health check: `/health`) |
+
+Render adds a random suffix (`-7z4o`, `-12ma`) to a service's URL when the plain name is already in use on Render.
 
 **How it fits together**
 
@@ -154,6 +168,14 @@ Each repo has a `render.yaml` (a Render "Blueprint") that describes its service.
 - The first visit after a quiet spell is slow, because the API has to wake up. That's the trade-off for the free plan.
 - The free plan gives 750 instance hours a month per workspace. That's enough to run one service around the clock.
 - `REACT_APP_API_URL` is baked into the UI when it's built. If the API's URL changes, set the new value in Render and redeploy the UI.
+
+**How we checked the live deployment**
+- The UI loads, and refreshing on `/mymovies` works (the rewrite rule).
+- The UI's built code points at the live API.
+- `/health` is OK, TMDB returns movies, and the existing users are there (so Atlas is connected).
+- A malformed id returns 400 and the API stays up.
+- **CORS:** the first check showed the API accepting requests from *any* origin, because `CLIENT_ORIGIN` hadn't been set yet (step 5). Once it was set, `https://example.com` got no permission and the UI's address did. **Lesson:** a value left blank during setup is easy to forget, so check it afterwards.
+- We ran the full smoke test (step 6) on the live site, and it passed.
 
 ### Phase 5: Optional extras (later)
 
