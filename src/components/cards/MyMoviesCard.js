@@ -4,10 +4,8 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import { formatDate } from '../../service/movieCardService'
 import DialogComponent from '../dialog/Dialog';
 import Cookies from 'universal-cookie'
-import { useNavigate } from 'react-router-dom'
 
-const MyMoviesCard = ({ API_HOST, movies, index, movie, isDarkMode, readOnly, getMyMovies }) => {
-    const navigate = useNavigate();
+const MyMoviesCard = ({ API_URL, movies, index, movie, isDarkMode, readOnly, getMyMovies }) => {
     const cookies = new Cookies();
     const token = cookies.get('jwt')
 
@@ -16,11 +14,11 @@ const MyMoviesCard = ({ API_HOST, movies, index, movie, isDarkMode, readOnly, ge
         const review_Id = movies[index].userReviewId[0]._id
 
         const deleteMovieFromDatabase = async () => {
-            const response = await fetch(`http://${API_HOST}/movie/my-movies/delete/${movie_Id}/${review_Id}`, {
+            const response = await fetch(`${API_URL}/movie/my-movies/delete/${movie_Id}/${review_Id}`, {
                 method: 'DELETE',
                 headers: { "Authorization": "Bearer " + token.token, "Content-Type": "application/json" }
             })
-            const data = await response.json()
+            await response.json()
             getMyMovies()
         }
         deleteMovieFromDatabase()
@@ -48,8 +46,8 @@ const MyMoviesCard = ({ API_HOST, movies, index, movie, isDarkMode, readOnly, ge
                         </Box>
                         {movie.userReviewId?<Typography variant='body2'sx={{maxHeight:{xs:'40px' ,sm:'130px'}, overflowX: "hidden", fontSize:{xs:'0.7rem', sm:'1.3rem'}, fontFamily:'Acme' }}paddingY='5px'>{movie.userReviewId[0].user_analysis}</Typography>:''}
                         {!readOnly ? <Stack spacing={1} direction='row' sx={{}}>
-                            <DialogComponent isDarkMode={isDarkMode} API_HOST={API_HOST} name={'REMOVE'} dialogText={`Are you sure you want to remove '${movies[index].title}' from your list of Seen It movies?`} handleSubmit={handleDelete} dialogTitle={'Remove Movie'} />
-                            <DialogComponent isDarkMode={isDarkMode} API_HOST={API_HOST} name={'REVIEW'} form={true} movies={movies} index={index} />
+                            <DialogComponent isDarkMode={isDarkMode} API_URL={API_URL} name={'REMOVE'} dialogText={`Are you sure you want to remove '${movies[index].title}' from your list of Seen It movies?`} handleSubmit={handleDelete} dialogTitle={'Remove Movie'} />
+                            <DialogComponent isDarkMode={isDarkMode} API_URL={API_URL} name={'REVIEW'} form={true} movies={movies} index={index} />
                         </Stack>:
                         <Box sx={{height:{xs:"0px", sm:"50px"}}}></Box>}
                     </Box>

@@ -1,4 +1,4 @@
-import { Typography, Box, Card, CardMedia, Avatar, Stack } from '@mui/material'
+import { Typography, Box, Card, CardMedia, Avatar } from '@mui/material'
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { formatDate } from '../../service/movieCardService'

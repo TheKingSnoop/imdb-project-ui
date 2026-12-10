@@ -1,5 +1,5 @@
 import React from 'react'
-import { TextField, Box, MenuItem } from '@mui/material'
+import { TextField, MenuItem } from '@mui/material'
 
 const FavButton = ({ favouriteSelector, isFavourite, isDarkMode }) => {
   const handleFavouriteValue = (e) => {

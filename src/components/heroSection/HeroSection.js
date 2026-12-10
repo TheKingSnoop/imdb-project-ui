@@ -1,5 +1,5 @@
 import React from 'react'
-import { Typography, Box, Stack, Image } from '@mui/material';
+import { Typography, Box } from '@mui/material';
 import marioCover from '../../images/marioCover.png'
 
 const HeroSection = ({ movies }) => {
