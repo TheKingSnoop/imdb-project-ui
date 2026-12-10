@@ -19,6 +19,9 @@ const WatchList = ({ API_URL, movies, setMovies, currentUser, isDarkMode }) => {
     }
     useEffect(() => {
         getWatchList()
+      // Fetch once when the page loads. Not listing the fetch functions as dependencies is
+      // deliberate: they're recreated every render, so adding them would refetch in a loop.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     return (

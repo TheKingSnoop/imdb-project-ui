@@ -53,25 +53,16 @@ function App() {
   const [movies, setMovies] = useState([]);
   const [currentUser, setCurrentUser] = useState(undefined);
   const [isDarkMode, setIsDarkMode] = useState(true)
-  const cookies = new Cookies()
 
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
+  // Read the logged-in user from the login cookie once, when the app loads
   useEffect(() => {
-    const user = getCurrentUser() 
-      if(user) {
-        setCurrentUser(user)
-      } 
-      //console.log('currentUser', currentUser)
-      
-  },[]);
-  
-  const getCurrentUser = () => {
-    const token = cookies.get('jwt')
-    if(token) {
-      return {name: jwtDecode(token.token).username, id: jwtDecode(token.token).userId}
+    const token = new Cookies().get('jwt')
+    if (token) {
+      setCurrentUser({ name: jwtDecode(token.token).username, id: jwtDecode(token.token).userId })
     }
-  }
+  }, []);
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={enGB}>

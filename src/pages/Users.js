@@ -12,7 +12,7 @@ const Users = ({API_URL, isDarkMode}) => {
             setUsers(data)
         };
         getAllUsers();
-    },[])
+    },[API_URL])
 
     return (
         <Box>
