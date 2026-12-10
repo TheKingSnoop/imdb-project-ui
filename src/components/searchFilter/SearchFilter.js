@@ -3,7 +3,7 @@ import React from 'react'
 import FavButton from './FavButton';
 import { getFilteredMoviesByTitle } from '../../service/movieCardService';
 
-const SearchFilter = ({ API_HOST, filterUserInput, setFilterUserInput, setMovies, isDarkMode, getMyMovies, isFavourite, favouriteSelector, user_Id }) => {
+const SearchFilter = ({ API_URL, filterUserInput, setFilterUserInput, setMovies, isDarkMode, getMyMovies, isFavourite, favouriteSelector, user_Id }) => {
 
     const handleInputChange = (e) => {
         setFilterUserInput(e.target.value)
@@ -12,7 +12,7 @@ const SearchFilter = ({ API_HOST, filterUserInput, setFilterUserInput, setMovies
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-     const data = await getFilteredMoviesByTitle(API_HOST, user_Id, filterUserInput)
+     const data = await getFilteredMoviesByTitle(API_URL, user_Id, filterUserInput)
      
      setMovies(data)
        

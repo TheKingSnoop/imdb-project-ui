@@ -1,5 +1,5 @@
-import { Rating, Box } from '@mui/material'
-import React, { useState } from 'react'
+import { Rating } from '@mui/material'
+import React from 'react'
 
 const RatingComponent = ({ userInput, setUserInput }) => {
 

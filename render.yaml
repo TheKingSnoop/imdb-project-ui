@@ -1,0 +1,17 @@
+# Render Blueprint for the SeenIt UI. See docs/revival-log.md for the full
+# deploy steps. Values marked sync: false are entered in the Render dashboard.
+services:
+  - type: web
+    name: seenit
+    runtime: static
+    branch: main                # deploys when develop is merged into main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./build
+    envVars:
+      - key: REACT_APP_API_URL  # deployed API URL, e.g. https://seenit-api.onrender.com
+        sync: false
+    routes:
+      # Let React Router handle paths like /mymovies on refresh or direct visit
+      - type: rewrite
+        source: /*
+        destination: /index.html

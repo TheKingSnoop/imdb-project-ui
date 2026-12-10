@@ -1,13 +1,14 @@
 import React from 'react'
-import { Typography, TextField, Button, Box, Stack, Grid } from '@mui/material'
+import { Typography, TextField, Button, Box, Grid } from '@mui/material'
 import RateReviewIcon from '@mui/icons-material/RateReview';
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import RatingComponent from '../rating/RatingComponent'
 import IsFavouriteButton from '../toggleButton/IsFavouriteButton'
 import DatePickerComponent from '../datePickerComponent/DatePickerComponent';
+import Cookies from 'universal-cookie'
 
-const FormComponent = ({ API_HOST, setOpen, movies, index, isDarkMode }) => {
+const FormComponent = ({ API_URL, setOpen, movies, index, isDarkMode }) => {
   const [userInput, setUserInput] = useState({
     rating: movies[index].userReviewId[0].user_rating,
     analysis: movies[index].userReviewId[0].user_analysis,
@@ -28,7 +29,7 @@ const FormComponent = ({ API_HOST, setOpen, movies, index, isDarkMode }) => {
     e.preventDefault()
     const review_Id = movies[index].userReviewId[0]._id
     const addReviewToDatabase = async () => {
-      const response = await fetch(`http://${API_HOST}/review/updateMyReview/${review_Id}`, {
+      const response = await fetch(`${API_URL}/review/updateMyReview/${review_Id}`, {
         method: 'PATCH',
         body: JSON.stringify({
           user_rating: userInput.rating,
@@ -37,10 +38,11 @@ const FormComponent = ({ API_HOST, setOpen, movies, index, isDarkMode }) => {
           dateWatched: userInput.dateWatched
         }),
         headers: {
+          "Authorization": "Bearer " + new Cookies().get('jwt')?.token,
           "Content-Type": "application/json"
         }
       })
-      const data = await response.json()
+      await response.json()
       setOpen(false)
       navigate(0);
     }

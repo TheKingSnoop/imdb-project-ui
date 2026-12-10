@@ -1,17 +1,14 @@
 import React, {useState} from 'react'
 import { CardMedia, Grid, Card, Typography, Box, Button, Stack } from '@mui/material'
-import FavoriteIcon from '@mui/icons-material/Favorite';
 import { dynamicRating} from '../../service/movieCardService'
 import DialogComponent from '../dialog/Dialog';
 import Cookies from 'universal-cookie'
-import { useNavigate } from 'react-router-dom'
 import StarOutlineIcon from '@mui/icons-material/StarOutline';
 import SnackBarComponent from '../snackBar/SnackBarComponent';
 
-const MyWatchListCard = ({ API_HOST, movies, index, movie, isDarkMode, readOnly, currentUser, getWatchList }) => {
+const MyWatchListCard = ({ API_URL, movies, index, movie, isDarkMode, readOnly, currentUser, getWatchList }) => {
     const [openSeenItSnackBar, setOpenSeenItSnackBar] = useState(false)
 
-    const navigate = useNavigate();
     const cookies = new Cookies();
     const token = cookies.get('jwt')
     const colourRating = dynamicRating(movie);
@@ -21,7 +18,7 @@ const MyWatchListCard = ({ API_HOST, movies, index, movie, isDarkMode, readOnly,
 
         const deleteMovieFromDatabase = async () => {
             try {
-              const response = await fetch(`http://${API_HOST}/watchlist/delete/${movie_Id}`, {
+              const response = await fetch(`${API_URL}/watchlist/delete/${movie_Id}`, {
                 method: 'DELETE',
                 headers: { "Authorization": "Bearer " + token.token, "Content-Type": "application/json" }
             })
@@ -39,7 +36,7 @@ const MyWatchListCard = ({ API_HOST, movies, index, movie, isDarkMode, readOnly,
 
     const handleSubmit = () => {
         const addToMovieDatabase = async () => {
-          const response = await fetch(`http://${API_HOST}/movie/addMovie`, {
+          const response = await fetch(`${API_URL}/movie/addMovie`, {
             method: 'POST',
             body: JSON.stringify({
                 user_Id: currentUser.id,
@@ -87,7 +84,7 @@ const MyWatchListCard = ({ API_HOST, movies, index, movie, isDarkMode, readOnly,
                             </Box>
                             {!readOnly ?
                             <Stack spacing={1} direction='row' sx={{}}>
-                                <DialogComponent isDarkMode={isDarkMode} API_HOST={API_HOST} name={'REMOVE'} dialogText={`Are you sure you want to remove '${movies[index].title}' from your watchlist?`} handleSubmit={handleDelete} dialogTitle={'Remove Movie'} />
+                                <DialogComponent isDarkMode={isDarkMode} API_URL={API_URL} name={'REMOVE'} dialogText={`Are you sure you want to remove '${movies[index].title}' from your watchlist?`} handleSubmit={handleDelete} dialogTitle={'Remove Movie'} />
                                 <Button variant="contained" onClick={handleSubmit} sx={{bgcolor:"primary", color:"white", padding:'5px', width: {sm:'100px', xs:'70px'}, fontSize:{xs:'9px',sm:'12px'}, '&:hover': {
       backgroundColor: 'primary.main'}}} size='medium'>+ Seen It</Button>
                             </Stack> :

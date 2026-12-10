@@ -28,7 +28,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 
 
-const MyProfile = ({ API_HOST, isDarkMode }) => {
+const MyProfile = ({ API_URL, isDarkMode }) => {
     const [open, setOpen] = useState(false)
     const [moreAvatars, setMoreAvatars] = useState(false)
     const [userDetails, setUserDetails] = useState({})
@@ -46,7 +46,7 @@ const MyProfile = ({ API_HOST, isDarkMode }) => {
         const token = cookies.get('jwt')
         const user = { name: jwtDecode(token.token).username, id: jwtDecode(token.token).userId }
         const user_Id = user.id
-        const response = await fetch(`http://${API_HOST}/auth/user/${user_Id}`, {
+        const response = await fetch(`${API_URL}/auth/user/${user_Id}`, {
             headers: { "Authorization": "Bearer " + token.token, "Content-Type": "application/json" },
         });
         const data = await response.json();
@@ -67,7 +67,7 @@ const MyProfile = ({ API_HOST, isDarkMode }) => {
     };
 
     const updateProfile = async () => {
-        const response = await fetch(`http://${API_HOST}/auth/update-profile/${userDetails.userId}`, {
+        const response = await fetch(`${API_URL}/auth/update-profile/${userDetails.userId}`, {
             method: 'PATCH',
             body: JSON.stringify({
                 profile_pic: userInput.profilePic,
@@ -76,6 +76,7 @@ const MyProfile = ({ API_HOST, isDarkMode }) => {
                 fav_genre: userInput.favGenre
             }),
             headers: {
+                "Authorization": "Bearer " + cookies.get('jwt')?.token,
                 "Content-Type": "application/json"
             }
         })
@@ -86,6 +87,9 @@ const MyProfile = ({ API_HOST, isDarkMode }) => {
     }
     useEffect(() => {
         getUserDetailsById();
+      // Fetch once when the page loads. Not listing the fetch functions as dependencies is
+      // deliberate: they're recreated every render, so adding them would refetch in a loop.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     const profileImages = [{
@@ -211,8 +215,7 @@ const MyProfile = ({ API_HOST, isDarkMode }) => {
                                 <Container sx={{ width: '100%', display: 'flex' }}>
                                     <Grid container sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', paddingBottom: '15px' }}>
 
-                                        {profileImages.map((image, index) => {
-                                            if (index < (!moreAvatars ? 6 : 12))
+                                        {profileImages.slice(0, moreAvatars ? 12 : 6).map((image, index) => {
                                                 return (
                                                     <Grid item key={index} sm={2} xs={6} sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
                                                         <Box component='img' src={image.src} alt={image.name} sx={{ width: '75px', height: '75px', borderRadius: '50%', margin: '10px' }}>

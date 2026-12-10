@@ -1,14 +1,14 @@
-import { TextField, Box, Button, Stack, Grid } from '@mui/material'
+import { TextField, Box, Button, Grid } from '@mui/material'
 import React, { useState } from 'react'
 
-const SearchBar = ({ API_HOST, setMovies, isDarkMode, getTop20Movies, setLandingPageText }) => {
+const SearchBar = ({ API_URL, setMovies, isDarkMode, getTop20Movies, setLandingPageText }) => {
   const [userInput, setUserInput] = useState("");
 
   function handleSubmit(e) {
     e.preventDefault();
 
     const getMovie = async () => {
-      const response = await fetch(`http://${API_HOST}/tmdb/title/${userInput}`)
+      const response = await fetch(`${API_URL}/tmdb/title/${userInput}`)
       const data = await response.json();
       setMovies(data.payload)
     }
