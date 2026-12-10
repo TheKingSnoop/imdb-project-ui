@@ -8,7 +8,7 @@ import CarouselComponent from '../components/carousel/CarouselComponent.js';
 import { useNavigate } from 'react-router-dom';
 import SearchFilter from '../components/searchFilter/SearchFilter';
 
-const UserPage = ({ API_HOST, movies, setMovies, currentUser, isDarkMode }) => {
+const UserPage = ({ API_URL, movies, setMovies, currentUser, isDarkMode }) => {
   const [filterUserInput, setFilterUserInput] = useState("");
   const [isFavourite, setIsFavourite] = useState("all");
   const [profileName, setProfileName] = useState("")
@@ -41,7 +41,7 @@ const UserPage = ({ API_HOST, movies, setMovies, currentUser, isDarkMode }) => {
       navigate('/users')
       return
     }
-    const response = await fetch(`http://${API_HOST}/movie/my-movies`, {
+    const response = await fetch(`${API_URL}/movie/my-movies`, {
       method: "POST",
       headers: { "Authorization": "Bearer " + token.token, "Content-Type": "application/json" },
       body: JSON.stringify({ user_Id: userPageId })
@@ -62,7 +62,7 @@ const UserPage = ({ API_HOST, movies, setMovies, currentUser, isDarkMode }) => {
     if (!token) {
       return
     }
-    const response = await fetch(`http://${API_HOST}/auth/user/${userPageId}`, {
+    const response = await fetch(`${API_URL}/auth/user/${userPageId}`, {
       headers: { "Authorization": "Bearer " + token.token, "Content-Type": "application/json" },
     })
     const data = await response.json()
@@ -81,7 +81,7 @@ const UserPage = ({ API_HOST, movies, setMovies, currentUser, isDarkMode }) => {
       return
     }
     try{
-    const response = await fetch(`http://${API_HOST}/watchlist/getWatchList/${userPageId}`)
+    const response = await fetch(`${API_URL}/watchlist/getWatchList/${userPageId}`)
     const data = await response.json()
     setWatchlistMovies(data)
     } catch(error){
@@ -104,7 +104,7 @@ const UserPage = ({ API_HOST, movies, setMovies, currentUser, isDarkMode }) => {
         <CarouselComponent watchlistMovies={watchlistMovies} isDarkMode={isDarkMode}/>
         <Box>
         <Typography variant='h5' marginLeft='24px' sx={{ fontFamily: 'Russo One', color: isDarkMode && "white", fontSize:{xs:'20px', sm:'24px'} }}>Seen</Typography>
-          <SearchFilter API_HOST={API_HOST} favouriteSelector={favouriteSelector} getMyMovies={getMyMovies} filterUserInput={filterUserInput} setFilterUserInput={setFilterUserInput} setMovies={setMovies} user_Id={userPageId} setIsFavourite={setIsFavourite} isFavourite={isFavourite} isDarkMode={isDarkMode} />
+          <SearchFilter API_URL={API_URL} favouriteSelector={favouriteSelector} getMyMovies={getMyMovies} filterUserInput={filterUserInput} setFilterUserInput={setFilterUserInput} setMovies={setMovies} user_Id={userPageId} setIsFavourite={setIsFavourite} isFavourite={isFavourite} isDarkMode={isDarkMode} />
           <Box marginY='15px' sx={{ display: 'flex', justifyContent: 'space-around' }}>
             <Stack onClick={() => setIsFavourite("all")} sx={{ display: 'flex', alignItems: 'center', '&:hover': { cursor: 'pointer' } }}>
               <Typography color={isDarkMode && 'white'} sx={{ fontFamily: 'Russo One' }}>{movies.length}</Typography>

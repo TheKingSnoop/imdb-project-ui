@@ -12,3 +12,7 @@
     /* color: white; */
 }
   
+.movie-carousel-item {
+  display: flex;
+  justify-content: center;
+}

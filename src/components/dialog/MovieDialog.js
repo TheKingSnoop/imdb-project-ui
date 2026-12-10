@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Button, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Box, Card, CardMedia, CardContent, Typography, Stack, Grid } from '@mui/material';
-import { addToSeenIt, dynamicRating, formatDate } from '../../service/movieCardService'
+import { Button, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, Box, Card, CardMedia, Typography, Stack, Grid } from '@mui/material';
+import { addToSeenIt, dynamicRating } from '../../service/movieCardService'
 import StarOutlineIcon from '@mui/icons-material/StarOutline';
 import Cookies from 'universal-cookie'
 
 
-const MovieDialog = ({ API_HOST, dialogText, dialogTitle, movies, index, isDarkMode, movie, currentUser, setOpenWatchListSnackBar, setOpenSeenItSnackBar }) => {
+const MovieDialog = ({ API_URL, dialogText, dialogTitle, movies, index, isDarkMode, movie, currentUser, setOpenWatchListSnackBar, setOpenSeenItSnackBar }) => {
     const [open, setOpen] = useState(false)
     const colourRating = dynamicRating(movie);
 
@@ -15,7 +15,7 @@ const MovieDialog = ({ API_HOST, dialogText, dialogTitle, movies, index, isDarkM
     const handleSubmit = (endpoint, setFunction) => {
         const movieToAdd = addToSeenIt(movie, currentUser)
         const addToMovieDatabase = async () => {
-            const response = await fetch(`http://${API_HOST}/${endpoint}`, {
+            const response = await fetch(`${API_URL}/${endpoint}`, {
                 method: 'POST',
                 body: JSON.stringify(movieToAdd),
                 headers: {

@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import { Typography, Box, Card, CardContent, CardActions, Button, CardMedia, Stack, Rating, Tooltip, Snackbar } from '@mui/material';
+import React from 'react';
+import { Typography, Box, Card, CardContent, CardActions, Button, CardMedia, Stack, Tooltip } from '@mui/material';
 import StarOutlineIcon from '@mui/icons-material/StarOutline';
-import { addToSeenIt, dynamicRating, formatDate } from '../../service/movieCardService'
+import { addToSeenIt, dynamicRating } from '../../service/movieCardService'
 import Cookies from 'universal-cookie'
 
-const MovieCard = ({movie, API_HOST, currentUser, setOpenSeenItSnackBar, setOpenWatchListSnackBar}) => {
+const MovieCard = ({movie, API_URL, currentUser, setOpenSeenItSnackBar, setOpenWatchListSnackBar}) => {
   const cookies = new Cookies();
   const token = cookies.get('jwt')
 
@@ -14,7 +14,7 @@ const MovieCard = ({movie, API_HOST, currentUser, setOpenSeenItSnackBar, setOpen
   const handleSubmit = (endpoint, setFunction) => {
     const movieToAdd = addToSeenIt(movie, currentUser)
     const addToMovieDatabase = async () => {
-      const response = await fetch(`http://${API_HOST}/${endpoint}`, {
+      const response = await fetch(`${API_URL}/${endpoint}`, {
         method: 'POST',
         body: JSON.stringify(movieToAdd),
         headers: {

@@ -2,7 +2,7 @@ import React from 'react'
 import MyMoviesCard from '../cards/MyMoviesCard';
 import {Grid, Container} from '@mui/material';
 
-const MyMoviesMovieContainer = ({ readOnly, API_HOST, movies, currentUser, isDarkMode, getMyMovies}) => {
+const MyMoviesMovieContainer = ({ readOnly, API_URL, movies, currentUser, isDarkMode, getMyMovies}) => {
 
     return (
         <Container sx={{width:'100%', display:'flex', justifyContent:'center', padding: {xs:'0px 20px 20px 20px', sm:'0px 0px 30px 0px'}}} >
@@ -10,7 +10,7 @@ const MyMoviesMovieContainer = ({ readOnly, API_HOST, movies, currentUser, isDar
                 {movies.map((movie, index) => {
                     return <Grid key={index} item >
                         <MyMoviesCard
-                        API_HOST={API_HOST}
+                        API_URL={API_URL}
                         movies={movies}
                         index={index}
                         currentUser={currentUser}

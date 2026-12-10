@@ -40,8 +40,8 @@ export function addToSeenIt(movie, currentUser) {
       return "No date"
     }  };
 
-    export async function getFilteredMoviesByTitle(API_HOST, userId, filterUserInput) {
-      const response = await fetch(`http://${API_HOST}/movie/filterMyMovies/${userId}/${filterUserInput}`)
+    export async function getFilteredMoviesByTitle(API_URL, userId, filterUserInput) {
+      const response = await fetch(`${API_URL}/movie/filterMyMovies/${userId}/${filterUserInput}`)
             const data = await response.json()
             return data
     }
