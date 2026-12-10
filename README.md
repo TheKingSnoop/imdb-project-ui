@@ -1,5 +1,7 @@
 # SeenIt
 
+**Live:** https://seenit-7z4o.onrender.com
+
 Keep track of the movies you've seen, review them, build a watchlist and see what other users are watching. Movie data comes from [TMDB](https://www.themoviedb.org/).
 
 Built with React (Create React App) and Material UI. The backend lives in [seen_it_api](https://github.com/TheKingSnoop/seen_it_api).
