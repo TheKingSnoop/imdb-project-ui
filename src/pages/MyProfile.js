@@ -76,6 +76,7 @@ const MyProfile = ({ API_URL, isDarkMode }) => {
                 fav_genre: userInput.favGenre
             }),
             headers: {
+                "Authorization": "Bearer " + cookies.get('jwt')?.token,
                 "Content-Type": "application/json"
             }
         })
