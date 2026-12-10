@@ -4,6 +4,8 @@ Keep track of the movies you've seen, review them, build a watchlist and see wha
 
 Built with React (Create React App) and Material UI. The backend lives in [seen_it_api](https://github.com/TheKingSnoop/seen_it_api).
 
+See [docs/revival-log.md](docs/revival-log.md) for how we revived the project in 2026 and what comes next.
+
 ## Run it locally
 
 Start the API first (see its README), then:
